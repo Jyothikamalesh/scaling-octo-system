@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFML EC2: every question, in your study order</title>
+<style>
+body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;max-width:820px;margin:0 auto;padding:24px;line-height:1.55;color:#1b1f24;font-size:15px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:19px;margin:34px 0 8px;border-bottom:2px solid #1b1f24;padding-bottom:4px}
+h3{font-size:15px;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+th,td{border:1px solid #ccd0d5;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#eceef1}
+.q{background:#f4f6f8;border-left:4px solid #1a6fd6;padding:8px 12px;margin:10px 0;border-radius:0 6px 6px 0}
+.w{background:#fff2ec;border-left:4px solid #d6561a;padding:8px 12px;margin:10px 0}
+.c{background:#ecf8f1;border-left:4px solid #1a9a5a;padding:8px 12px;margin:10px 0}
+details{border:1px solid #ccd0d5;border-radius:6px;padding:6px 12px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:#7a4fd6}
+.m{font-family:"SF Mono",Menlo,monospace;font-size:13px;margin:6px 0 6px 12px;white-space:pre-wrap}
+.s{font-size:13px;color:#555}
+nav a{margin-right:10px;white-space:nowrap}
+</style>
+</head>
+<body>
+<h1>MFML EC2: every question, in your study order</h1>
+<p class="s">Closed book, 90 minutes, 30 marks per paper. Try each question on paper first, then open the solution.</p>
+<nav class="s"><a href="#p12">1–2</a><a href="#p4">4</a><a href="#p3">3</a><a href="#p6">6</a><a href="#p5">5</a><a href="#p7">7</a><a href="#p8">8</a><a href="#p9">9</a><a href="#p10">10</a><a href="#p12q">12</a><a href="#p11">11</a><a href="#mock">Set 1 mock</a></nav>
+
+<h2>Scoreboard</h2>
+<p>You can fully solve 2 of the 12 patterns today, worth 8 of 30 marks. A paper sat today would score about 10/30 on Set 1 and 8–10/30 on Set 2.</p>
+<table>
+<tr><th>#</th><th>Pattern</th><th>Paper</th><th>Marks</th><th>Status</th><th>Missing</th></tr>
+<tr><td>1</td><td>3×3 system, unique solution</td><td>Q1, both</td><td>4</td><td>✅</td><td>Check each row as you write it</td></tr>
+<tr><td>2</td><td>Rank and general solution</td><td>Q2, both</td><td>4</td><td>✅</td><td>Write the rank sentence yourself</td></tr>
+<tr><td>3</td><td>Dependence, subspace proof, basis</td><td>Set 1 Q3</td><td>4</td><td>🟡</td><td>The 2-mark proof</td></tr>
+<tr><td>4</td><td>Independence of x's built from b's</td><td>Set 2 Q3</td><td>4</td><td>❌</td><td>Shortcut used backwards</td></tr>
+<tr><td>5</td><td>x<sup>T</sup>Ay: angle, distance</td><td>Set 1 Q5</td><td>4</td><td>❌</td><td>All of it</td></tr>
+<tr><td>6</td><td>Orthogonal complement, inequalities</td><td>Set 2 Q4</td><td>4</td><td>🟡</td><td>Norms</td></tr>
+<tr><td>7</td><td>3×3 eigen, A+αI</td><td>Set 1 Q4</td><td>4</td><td>❌</td><td>3×3 determinant, eigenvectors</td></tr>
+<tr><td>8</td><td>Rotation matrix, complex eigenpairs</td><td>Set 2 Q5</td><td>4</td><td>❌</td><td>All of it</td></tr>
+<tr><td>9</td><td>Chain rule on a graph</td><td>Set 1 Q6</td><td>4</td><td>🟡</td><td>Adding over two routes</td></tr>
+<tr><td>10</td><td>Jacobian of Ax, gradient of ½‖z‖²</td><td>Set 2 Q6</td><td>4</td><td>❌</td><td>All of it</td></tr>
+<tr><td>11</td><td>Cubic: critical points, Taylor</td><td>Set 1 Q7</td><td>6</td><td>❌</td><td>All of it</td></tr>
+<tr><td>12</td><td>Quadratic: positive definite, exact Taylor</td><td>Set 2 Q7</td><td>6</td><td>❌</td><td>All of it</td></tr>
+</table>
+<div class="q"><b>Order:</b> 4 → 3 → 6 → 5 → 3×3 determinant → 7 → 8, then calculus 9 → 10 → 12 → 11.<br>
+<b>Set 1 is your timed mock.</b> Patterns that only appear in Set 1 (3, 5, 7, 9, 11) are taught here with <b>twin questions</b> (same shape, new numbers). The real Set 1 paper is at the bottom.</div>
+
+<h2 id="p12">Patterns 1 and 2: linear systems (Q1, Q2) · 8 marks ✅</h2>
+<div class="q"><b>Set 2 Q1.</b> Reduce [A|b] stating each operation, classify, solve. A rows (1,1,2), (2,3,4), (1,2,5); b = (5, 11, 9).</div>
+<details><summary>Solution</summary>
+<div class="m">R2−2R1: (0,1,0 | 1)     R3−R1: (0,1,3 | 4)
+R3−R2:  (0,0,3 | 3)
+3 pivots, rank A = rank [A|b] = 3 → unique
+z = 1, y = 1, x = 5 − 1 − 2 = 2          x = (2,1,1)</div></details>
+<div class="q"><b>Set 2 Q2</b> (already used). A rows (1,2,1), (1,1,2), (2,3,3); b = (4, 3, 7). Find both ranks and the general solution.</div>
+<details><summary>Solution, with the rank sentence</summary>
+<div class="m">R2−R1: (0,−1,1 | −1)    R3−2R1: (0,−1,1 | −1)
+R3−R2: (0,0,0 | 0)</div>
+<p><b>Write this:</b> "rank(A) = rank([A|b]) = 2 &lt; 3, so the system is consistent with infinitely many solutions and one free variable."</p>
+<div class="m">z = t, y = 1 + t, x = 2 − 3t
+x = (2,1,0) + t(−3,1,1)</div></details>
+<div class="q"><b>Upkeep drill.</b> (a) x+y+z = 2, 2x+3y+z = −1, x−y+2z = 9. (b) x+y+2z = 3, 2x+3y+5z = 8, x+2y+3z = 5.</div>
+<details><summary>Answers</summary><p>(a) (1, −2, 3). (b) (1,2,0) + t(−1,−1,1).</p></details>
+<div class="w">Ranks differ → <b>no</b> solution. Ranks equal and = 3 → unique. Equal and &lt; 3 → infinite. y − t = 3 gives y = 3 + t.</div>
+<div class="c">Calculator: MODE 5, then 2, checks a unique solution. Math ERROR means no unique solution.</div>
+
+<h2 id="p4">Pattern 4: x's built from b's (Set 2 Q3) · 4 marks</h2>
+<p><b>Rule.</b> Only <b>more x's than b's</b> guarantees dependence. Otherwise write the coefficients and reduce.</p>
+<p>Your last check: the coefficient matrix reduced to rows (1,0,1), (0,1,−1), (0,0,2). A pivot in every column means independent.</p>
+<p><b>Method.</b> Set c₁x₁ + … = 0, collect each b's coefficient, set each to zero. Only all c = 0 means independent.</p>
+<div class="q"><b>Set 2 Q3.</b> b₁…b₅ are independent. x₁ = b₁+b₂+2b₃, x₂ = 2b₁−b₂+b₄, x₃ = b₁+3b₂+b₃+b₅, x₄ = 4b₁+b₂+2b₄−b₅. Are x₁…x₄ independent? Justify.</div>
+<details><summary>Solution</summary>
+<div class="m">b3: 2c1 + c3 = 0      → c3 = −2c1
+b4: c2 + 2c4 = 0      → c2 = −2c4
+b5: c3 − c4 = 0       → c4 = −2c1, so c2 = 4c1
+b1: c1 + 2c2 + c3 + 4c4 = c1 + 8c1 − 2c1 − 8c1 = −c1 = 0</div>
+<p>So c₁ = c₂ = c₃ = c₄ = 0: <b>linearly independent</b>.</p></details>
+<div class="q"><b>Check.</b> b₁,b₂,b₃ independent; x₁ = b₁+b₂, x₂ = b₂+b₃, x₃ = b₁−b₃. Independent?</div>
+<details><summary>Answer</summary><p>Dependent: x₃ = x₁ − x₂. Equal counts can go either way, so you must reduce.</p></details>
+
+<h2 id="p3">Pattern 3: dependence, subspace, basis (twin of Set 1 Q3) · 4 marks</h2>
+<div class="q"><b>Twin.</b> v₁ = (1,1,0,0), v₂ = (0,0,1,1), v₃ = (2,2,3,3). (a) Show dependent [1]. (b) W = span{v₁,v₂}: prove it is a subspace of R⁴ [2], give a basis and dim [1].</div>
+<details><summary>Solution</summary>
+<p>(a) v₃ = 2v₁ + 3v₂, so 2v₁ + 3v₂ − v₃ = 0 with coefficients not all zero.</p>
+<p><b>(b) The template, write it word for word:</b></p>
+<ol><li><b>Zero:</b> 0 = 0v₁ + 0v₂ ∈ W.</li>
+<li><b>Addition:</b> let x = a₁v₁ + a₂v₂ and y = b₁v₁ + b₂v₂. Then x + y = (a₁+b₁)v₁ + (a₂+b₂)v₂ ∈ W.</li>
+<li><b>Scaling:</b> for λ ∈ R, λx = (λa₁)v₁ + (λa₂)v₂ ∈ W.</li></ol>
+<p>So W is a subspace. Basis {v₁, v₂}: it spans W, and c₁v₁ + c₂v₂ = (c₁,c₁,c₂,c₂) = 0 forces c₁ = c₂ = 0. dim W = 2.</p></details>
+<div class="w">Use letters (a₁, b₁), never specific numbers, in the proof. Write the template from memory twice.</div>
+
+<h2 id="p6">Pattern 6: orthogonal complement and inequalities (Set 2 Q4) · 4 marks</h2>
+<p><b>Norm</b> ‖v‖ = √(sum of squares). <b>Orthogonal</b> means dot product 0.</p>
+<div class="q"><b>Set 2 Q4.</b> (a) Find all vectors W orthogonal to (2,0,1) and a basis {v₁,v₂} [2]. (b) Verify ‖v₁+v₂‖ ≤ ‖v₁‖+‖v₂‖ [1]. (c) Verify |⟨v₁,v₂⟩| ≤ ‖v₁‖‖v₂‖ [1].</div>
+<details><summary>Solution</summary>
+<p>(a) Your null-space recipe on one row: 2x + z = 0, so z = −2x, with x and y free. v₁ = (1,0,−2), v₂ = (0,1,0).</p>
+<p>(b) ‖(1,1,−2)‖ = √6 ≈ 2.449 ≤ √5 + 1 ≈ 3.236 ✓</p>
+<p>(c) ⟨v₁,v₂⟩ = 0 ≤ √5·1 ✓</p></details>
+<div class="c">Calculator: MODE 8 (VECTOR) gives Dot and Abs.</div>
+
+<h2 id="p5">Pattern 5: inner product x<sup>T</sup>Ay (twin of Set 1 Q5) · 4 marks</h2>
+<p><b>Three formulas.</b> ⟨x,y⟩ = x<sup>T</sup>Ay. ‖x‖ = √⟨x,x⟩. cos θ = ⟨x,y⟩ / (‖x‖‖y‖). Distance = ‖x−y‖.</p>
+<p><b>Routine.</b> Compute Ay first, then dot with x. Do it for ⟨x,y⟩, ⟨x,x⟩, ⟨y,y⟩.</p>
+<div class="q"><b>Twin.</b> A rows (2,1,0), (1,2,0), (0,0,2). x = (1,0,α), y = (1,0,0). (a) Find α so the angle is 45°. (b) Find the distance.</div>
+<details><summary>Solution</summary>
+<div class="m">Ay = (2,1,0)  → ⟨x,y⟩ = 2,  ⟨y,y⟩ = 2
+Ax = (2,1,2α) → ⟨x,x⟩ = 2 + 2α²
+2 / (√(2+2α²) · √2) = 1/√2  → √(2+2α²) = 2  → α = ±1
+x − y = (0,0,α) → ⟨d,d⟩ = 2α² = 2 → distance = √2</div></details>
+<div class="w">Never use the plain dot product when A is given. After squaring, reject any root that makes the cosine negative.</div>
+<div class="c">Calculator: A in MatA, x and y as 3×1 MatB and MatC, then Trn(MatB)×MatA×MatC.</div>
+
+<h2 id="p7">Pattern 7: 3×3 determinant, then eigen (twin of Set 1 Q4) · 4 marks</h2>
+<h3>Step 0: the determinant</h3>
+<div class="m">rows (a b c), (d e f), (g h i)
+det = a(ei − fh) − b(di − fg) + c(dh − eg)</div>
+<div class="w">Multiplying the diagonal works <b>only</b> for triangular matrices (all zeros below, or all above, the diagonal).</div>
+<div class="q">det of rows (2,1,0), (1,2,0), (0,0,3)?</div>
+<details><summary>Answer</summary><p>2(6−0) − 1(3−0) + 0 = 9. The diagonal product 12 would be wrong.</p></details>
+<h3>Recipe</h3>
+<ol><li>Solve det(A − λI) = 0.</li><li>For each λ, solve (A − λI)v = 0 (your null-space recipe).</li><li>A + αI has eigenvalues λ + α, and is invertible when none of them is 0.</li></ol>
+<div class="q"><b>Twin.</b> A rows (2,1,0), (0,2,0), (0,0,2). (a) Eigenvalues and eigenspace bases [3]. (b) When is A + αI invertible? [1]</div>
+<details><summary>Solution</summary>
+<p>Triangular, so (2−λ)³ = 0 and λ = 2 (three times). A − 2I leaves only y = 0, with x and z free: basis {(1,0,0), (0,0,1)}. A + αI is invertible when α ≠ −2.</p></details>
+<div class="q"><b>Harder drill.</b> B rows (2,1,0), (1,2,0), (0,0,3).</div>
+<details><summary>Solution</summary>
+<p>det(B−λI) = (3−λ)((2−λ)² − 1), so λ = 1, 3, 3. λ = 1: (1,−1,0). λ = 3: (1,1,0), (0,0,1).</p></details>
+<div class="c">Calculator: no eigen function. Expand to a cubic, then MODE 5, then 4, for the roots.</div>
+
+<h2 id="p8">Pattern 8: rotation matrix (Set 2 Q5) · 4 marks</h2>
+<p>New idea: i² = −1. Then it is the same recipe as pattern 7.</p>
+<div class="q"><b>Set 2 Q5.</b> A(θ) rows (cos θ, −sin θ), (sin θ, cos θ). For θ = 90°, find eigenvalues [1] and eigenvectors [3].</div>
+<details><summary>Solution</summary>
+<div class="m">A = rows (0,−1), (1,0)
+det(A − λI) = λ² + 1 = 0 → λ = ±i
+λ = i:   −i·v1 − v2 = 0 → v2 = −i·v1 → v = (1, −i)
+λ = −i:   i·v1 − v2 = 0 → v2 =  i·v1 → v = (1,  i)</div></details>
+
+<h2 id="p9">Pattern 9: chain rule on a graph (twin of Set 1 Q6) · 4 marks</h2>
+<p><b>Multiply along a route, add across routes.</b></p>
+<div class="m">∂f/∂x1 = (∂f/∂a)(∂a/∂x1) + (∂f/∂b)(∂b/∂x1)</div>
+<div class="q"><b>Twin.</b> a = x₁ + x₂², b = x₁x₂, f = a² + 3b. Find ∇f at (2,1).</div>
+<details><summary>Solution</summary>
+<div class="m">a = 3, b = 2
+∂f/∂a = 2a = 6      ∂f/∂b = 3
+∂a/∂x1 = 1          ∂a/∂x2 = 2x2 = 2
+∂b/∂x1 = x2 = 1     ∂b/∂x2 = x1 = 2
+∂f/∂x1 = 6·1 + 3·1 = 9
+∂f/∂x2 = 6·2 + 3·2 = 18      ∇f = (9, 18)</div></details>
+
+<h2 id="p10">Pattern 10: Jacobian and gradient (Set 2 Q6) · 4 marks</h2>
+<p><b>Jacobian:</b> rows are outputs, columns are inputs. For f(x) = Ax it is just A. The gradient of ½‖z‖² is z.</p>
+<div class="q"><b>Set 2 Q6.</b> h(x) = g(f(x)), f = Ax, g(z) = ½‖z‖², A rows (3,1), (0,2), x = (1,2). (a) ∇g at z = Ax, with its dimension [2]. (b) The Jacobian of f, with its dimensions [2].</div>
+<details><summary>Solution</summary>
+<p>(a) z = (5,4), so ∇g = (5,4). It is 2×1, one entry per input of g.</p>
+<p>(b) J = rows (3,1), (0,2), 2×2.</p>
+<p>If asked for ∇h: J<sup>T</sup>∇g = (15, 13).</p></details>
+
+<h2 id="p12q">Pattern 12: quadratic loss (Set 2 Q7) · 6 marks</h2>
+<p><b>Hessian:</b> the 2×2 table of second derivatives. <b>Positive definite:</b> top-left &gt; 0 and det &gt; 0.</p>
+<p><b>Taylor:</b> f(a) + ∇f(a)·(x−a) + ½(x−a)<sup>T</sup>H(x−a). The linear version stops after the second term.</p>
+<div class="q"><b>Set 2 Q7.</b> f = 2x²+2y²+2xy−6x−6y. (a) Stationary point, H, show positive definite [2]. (b) Quadratic Taylor there and why it is exact [2]. (c) Linearisation there and what is unusual [2].</div>
+<details><summary>Solution</summary>
+<p>(a) 4x+2y = 6 and 2x+4y = 6 give (1,1). H rows (4,2), (2,4): 4 &gt; 0 and det 12 &gt; 0.</p>
+<p>(b) f = −6 + 2(x−1)² + 2(x−1)(y−1) + 2(y−1)². Exact because f is quadratic, so third derivatives are zero.</p>
+<p>(c) f ≈ −6, a constant, because ∇f = 0 at a stationary point.</p></details>
+
+<h2 id="p11">Pattern 11: cubic critical points (twins of Set 1 Q7) · 6 marks</h2>
+<ol><li>Set ∇f = 0 and find <b>all</b> solutions.</li><li>At each, det H &lt; 0 is a saddle. det H &gt; 0 is a minimum if f<sub>xx</sub> &gt; 0 and a maximum if f<sub>xx</sub> &lt; 0.</li><li>For Taylor, use pattern 12's formula.</li></ol>
+<div class="q"><b>Twin A.</b> f = x³ − 3x + y². Classify, then give the quadratic Taylor about (1,0).</div>
+<details><summary>Solution</summary>
+<p>∇f = (3x²−3, 2y), so (1,0) and (−1,0). H = diag(6x, 2). (1,0) is a minimum, f = −2. (−1,0) is a saddle. Taylor: −2 + 3(x−1)² + y².</p></details>
+<div class="q"><b>Twin B</b> (variables coupled). f = x² + y³ − 2xy. Classify.</div>
+<details><summary>Solution</summary>
+<p>2x−2y = 0 gives x = y. Then 3y² − 2y = 0 gives y = 0 or 2/3. H rows (2,−2), (−2,6y). At (0,0), det = −4: saddle. At (2/3,2/3), det = 4 &gt; 0: minimum.</p></details>
+<div class="w">Do not divide by y when solving 3y² − 2y = 0. You lose the root y = 0.</div>
+
+<h2 id="mock">Set 1: timed mock (90 minutes, 30 marks)</h2>
+<p>Sit this last, closed book. These entries were read from the PDF by text extraction, so sit from the original paper and use this only to mark.</p>
+<ol>
+<li>[4] A rows (1,2,−1), (2,5,−1), (−1,−1,3); b = (4,9,3). Reduce, classify, solve.</li>
+<li>[4] A rows (1,2,3), (2,5,7), (1,3,4); b = (6,15,9). Ranks and general solution.</li>
+<li>[4] u₁ = (1,0,1,0), u₂ = (0,1,0,1), u₃ = (1,1,1,1). Show dependent; prove span{u₁,u₂} is a subspace; basis and dim.</li>
+<li>[4] A rows (1,1,0), (0,1,0), (0,0,1). Eigenvalues and eigenspaces; when is A + αI invertible?</li>
+<li>[4] A rows (2,0,−1), (0,2,0), (−1,0,2); x₁ = (1,α,1), x₂ = (1,1,1); ⟨x,y⟩ = x<sup>T</sup>Ay. Find α for 45°, then the distance.</li>
+<li>[4] a = x₁²+x₂, b = x₁x₂, f = a²+b. Partials, then ∇f at (1,2).</li>
+<li>[6] f = x³+y³−3xy. ∇f and H; classify critical points; quadratic Taylor about (1,1).</li>
+</ol>
+<details><summary>Mark scheme (open only after the mock)</summary>
+<ol>
+<li>(20, −5, 6).</li>
+<li>Both ranks 2. (0,3,0) + t(−1,−1,1).</li>
+<li>u₃ = u₁+u₂. Three-part subspace proof. Basis {u₁,u₂}, dim 2.</li>
+<li>λ = 1 (three times), basis {(1,0,0), (0,0,1)}. α ≠ −1.</li>
+<li>α = 0, distance √2.</li>
+<li>∂f/∂a = 2a, ∂f/∂b = 1; ∇f = (14, 7).</li>
+<li>∇f = (3x²−3y, 3y²−3x), H rows (6x,−3), (−3,6y). (0,0) saddle, (1,1) minimum. −1 + 3(x−1)² − 3(x−1)(y−1) + 3(y−1)².</li>
+</ol></details>
+</body>
+</html>
