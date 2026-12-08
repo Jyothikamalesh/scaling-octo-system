@@ -1,0 +1,89 @@
+
+
+EXAM
+- EC2: closed book, 90 min, 30 marks, 7 compulsory questions (~3 min/mark).
+- Calculator: Casio fx-991ES PLUS (no RREF; matrices up to 3x3; EQN solves
+  2-3 unknowns and quadratics/cubics). Calculator is for CHECKING only;
+  marks are for written working.
+- Paper instructions: "State your assumptions clearly", "All vectors are
+  column vectors". Question words used: reduce, determine, hence, derive,
+  show that, prove, verify, justify.
+
+MATERIAL I NEED (patterns 3-8 of EC2)
+ P3. Explicit vectors in R^4: show dependence; prove W = span{u1,u2} is a
+     subspace; basis + dim of W.
+ P4. x1..x4 built as combinations of independent b1..b5; decide
+     independence and justify (coefficient-vector method).
+ P5. Inner product <x,y> = x^T A y with symmetric A (3x3); vector containing
+     unknown alpha; find alpha so angle = 45 deg; then induced-norm distance.
+ P6. Standard dot product: set W of vectors orthogonal to a given vector in
+     R^3, basis {v1,v2}; verify triangle inequality and Cauchy-Schwarz.
+ P7. 3x3 (often triangular) matrix: derive eigenvalues, basis of each
+     eigenspace (incl. repeated eigenvalue); eigenvalues of A + alpha*I and
+     when it is invertible. Needs 3x3 determinant by cofactor expansion first.
+ P8. 2x2 rotation matrix at 90 deg: derive complex eigenvalues (+-i) and
+     complex eigenvectors.
+ DO NOT use the exact numbers from the past papers; make fresh examples of
+ the same shape. I am saving the real papers for a timed mock.
+
+WHAT I ALREADY HOLD (build on these, don't re-teach)
+- Row reduction to REF/RREF, labelled row ops, pivots, free variables,
+  contradiction rows, rank, solution = particular point + t * direction.
+- "Recipe" = a linear combination c1 v1 + c2 v2 + ...
+- "Recipe B" = null-space vector: for a free (non-pivot) column, copy its
+  entries into the PIVOT slots (row i's entry -> slot of row i's pivot
+  column), put -1 in the free slot, 0 in other free slots.
+  Equivalent version I also use: move free variable to the right side
+  (sign flips), +1 in its own slot.
+- Independence test: vectors as columns -> reduce -> pivot in every column.
+- Basis = ORIGINAL vectors in the pivot positions ("keepers"); non-pivot
+  columns are "redundant"; dim = number of pivots.
+- Partial derivatives (holding other variables fixed). 2x2 determinant.
+  Matrix-vector multiplication.
+
+WHAT I DON'T HOLD YET
+- Writing a subspace proof with ARBITRARY members (I use intuition).
+- Why the coefficient vectors decide independence in P4.
+- Meaning of x^T A y; norm/angle/distance formulas; rejecting wrong root.
+- Link "orthogonal to n" -> one equation n.x = 0 -> null space.
+- 3x3 determinant (I wrongly multiplied the diagonal of a non-triangular
+  matrix). What an eigenvector is. Why det(A - lambda I) = 0.
+- Complex eigenvalues/eigenvectors.
+
+MY KNOWN ERROR PATTERNS (design checks that catch these)
+1. I REVERSE THE DIRECTION OF COUNTING RULES: rank conditions,
+   "2 vectors in R^3 must be dependent", "3 x's from 3 b's always dependent".
+   Truth: only MORE vectors than entries/b's forces dependence.
+2. Sign slips when moving a term across "=" (y - t = 3 -> y = t - 3) and
+   copying RREF entries into the direction without flipping sign.
+3. Slot-map errors in Recipe B (entry put in row number, not pivot column).
+4. Assuming pivots are in the first columns.
+5. Deciding by intuition instead of running a test.
+6. Correct working, wrong option clicked.
+
+HOW I LEARN (mandatory structure for EVERY concept)
+1. Mental model first (what the thing IS, one picture/sentence).
+2. Recipe (numbered steps).
+3. A fully worked example, every line shown, with a check at the end.
+4. Only THEN a practice question, self-contained, new numbers,
+   same shape as the worked example.
+- Never ask me a question before teaching the thing it tests.
+- Show me the exam question PATTERN (what it's asking, what to write)
+  before drilling.
+- Recipes first, theory/why after.
+- Give the exact sentence to write in the answer booklet for "justify",
+  "prove", "explain why" parts.
+- Tell me where the calculator checks the answer (but working by hand).
+- Keep explanations tight; use tables; no filler.
+
+THE ONE UNIFYING MOVE (frame everything through this)
+ Put things in as columns -> reduce -> read pivots.
+   free column  => redundant vector / dependent / nonzero solution /
+                   det = 0 / eigenvector exists / not invertible
+   pivot in every column => only zero recipe / independent /
+                   det != 0 / invertible
+ Eigenspace = null space of (A - lambda I) -> Recipe B.
+ Orthogonal complement = null space of the 1x3 row n^T -> Recipe B.
+
+ORDER TO TEACH
+ P4 -> P3 proof -> P6 -> P5 -> 3x3 det -> P7 -> P8
